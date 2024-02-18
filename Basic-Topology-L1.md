@@ -120,5 +120,35 @@ Absolutely! Here's the formatted version of the instructions with brief descript
    ```
    - **Description**: Displays a list of all IP addresses assigned by the DHCP server, including the MAC address of each client.
 
-### Testing Configuration from a PC
-- **Obtain IP Address via DHCP**: This step is typically performed automatically
+To test the network topology and ensure that everything is configured correctly, follow these steps on PC1:
+
+1. **Obtain an IP Address via DHCP**
+
+```
+DHCP
+```
+   - On PC1, initiate a DHCP request to automatically obtain an IP address. During this process, a text might appear mentioning "DORA," which stands for Discover, Offer, Request, Acknowledge. This is the process by which a DHCP client obtains an IP address from a DHCP server.
+   - **Expected Outcome**: PC1 should receive an IP address within the range of 192.168.1.x.
+
+2. **Test Ping to the Router**
+   - After obtaining an IP address, test connectivity to the router by pinging its IP address.
+     ```
+     ping 192.168.1.1
+     ```
+   - **Expected Outcome**: You should receive replies from 192.168.1.1, indicating successful communication with the router.
+
+3. **Test Ping to an External IP Address**
+   - Next, test internet connectivity by pinging an external IP address, such as one of Google's public DNS servers.
+     ```
+     ping 8.8.8.8
+     ```
+   - **Expected Outcome**: Receiving replies from 8.8.8.8 indicates that you have internet access through the router.
+
+4. **Test Ping to a Domain Name**
+   - Finally, confirm that DNS resolution is working by pinging a domain name.
+     ```
+     ping google.com
+     ```
+   - **Expected Outcome**: If you receive replies, it means DNS resolution is functioning correctly, and you've successfully set up DNS.
+
+These steps validate the configuration of the network, from obtaining an IP address via DHCP to ensuring internet access and DNS resolution are operational.
